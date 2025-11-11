@@ -1,0 +1,14 @@
+# The main pipeline for turner_python_dab1
+resources:
+  pipelines:
+    turner_python_dab1_pipeline:
+      name: turner_python_dab1_pipeline
+      catalog: main
+      schema: turner_python_dab1_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
